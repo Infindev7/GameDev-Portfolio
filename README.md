@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+# GameDev Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Production-ready React + TypeScript + Vite portfolio with automated GitHub Pages deployment.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- TypeScript
+- Vite 8
+- ESLint
 
-## React Compiler
+## Local Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Start the dev server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## GitHub Pages Deployment
+
+This repo includes a workflow at `.github/workflows/deploy-pages.yml` that automatically deploys on pushes to `main`.
+
+### One-time GitHub setup
+
+1. Push this repository to GitHub.
+2. In GitHub, go to `Settings -> Pages`.
+3. Under `Build and deployment`, set `Source` to `GitHub Actions`.
+4. Ensure your default branch is `main` (or update the workflow branch if needed).
+
+### How base paths are handled
+
+- For project pages (`https://username.github.io/repo-name/`), the workflow sets `VITE_BASE_PATH` to `/<repo-name>/`.
+- For user/org pages (`https://username.github.io/`), it sets `VITE_BASE_PATH` to `/`.
+
+No manual base-path edits are required for standard GitHub Pages setups.
+
+## Environment Variables
+
+- `VITE_BASE_PATH` (optional locally): overrides Vite's `base` path.
+- In CI, this is set automatically by the deploy workflow.
+
+Example local build with a custom base:
+
+```bash
+VITE_BASE_PATH=/my-custom-base/ npm run build
+```
+
+For Windows PowerShell:
+
+```powershell
+$env:VITE_BASE_PATH='/my-custom-base/'
+npm run build
+```
+
+## Production Checklist
+
+- Run `npm run build` with no TypeScript/ESLint blockers.
+- Keep secrets out of the client bundle (`VITE_*` variables are public).
+- Verify routing and static asset paths using `npm run preview` before deploy.
